@@ -1,0 +1,72 @@
+site_name: Qlogg
+site_url: "http://127.0.0.1:8080/docs/"
+site_description: Documentation for the Agentic Changelog Generator for QGIS
+site_author: Charlie
+copyright: "Copyright © ∞"
+site_dir: "app/docs"
+theme:
+  name: material
+  favicon: "assets/images/favicon.ico"
+  logo: "assets/images/logo.png"
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: green
+      accent: blue grey
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      primary: green
+      accent: blue grey
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      primary: green
+      accent: blue grey
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+  features:
+    - search.suggest
+    - search.highlight
+    - navigation.tabs
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.sections
+    # - navigation.footer
+plugins:
+  - offline
+  - search
+  - gen-files:
+      scripts:
+        - scripts/generate_api_reference_pages.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+  - section-index
+  - mkdocstrings
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+nav:
+  - Home:
+      - Home: "index.md"
+      - About: "about.md"
+      - Legal: "license.md"
+      - Roadmap: "roadmap.md"
+  - Usage: "usage/index.md"
+  - Architecture: "architecture/index.md"
+  - Development:
+      - Development: "development/index.md"
+      - Getting Started: "development/getting-started.md"
+  - API: "reference/index.md"
+extra_css:
+  - "assets/css/docs.css"
+extra_javascript:
+  - "assets/js/docs.js"

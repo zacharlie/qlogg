@@ -1,0 +1,12 @@
+[flake8]
+exclude =
+    __pycache__
+    tests
+    env
+    .env
+    *.ignore
+    .ignore.*
+
+max-line-length = 88
+ignore = F401, E203, E701, F821, W503
+# NOTE: F821 undefined name (import library missing): remove for prod

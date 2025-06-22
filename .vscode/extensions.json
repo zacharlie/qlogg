@@ -1,0 +1,31 @@
+{
+    "recommendations": [
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "seatonjiang.gitmoji-vscode",
+        "streetsidesoftware.code-spell-checker",
+        "njpwerner.autodocstring",
+        "wholroyd.jinja",
+        "ms-python.python",
+        "ms-python.isort",
+        "ms-python.debugpy",
+        "ms-python.black-formatter",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-keymap",
+        "ms-toolsai.jupyter-renderers",
+        "ms-toolsai.vscode-jupyter-cell-tags",
+        "ms-toolsai.vscode-jupyter-slideshow",
+        "MermaidChart.vscode-mermaid-chart",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml",
+        "hediet.vscode-drawio",
+        "naumovs.color-highlight",
+        "ms-toolsai.datawrangler"
+    ],
+    "unwantedRecommendations": [
+        "hookyqr.beautify"
+    ]
+}

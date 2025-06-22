@@ -1,0 +1,194 @@
+version: "3"
+
+dotenv: [".env", ".env.tasks"]
+
+set: [e]
+shopt: [expand_aliases, globstar]
+
+vars:
+  PYTHON: "./venv/Scripts/python.exe"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task: list
+
+  list:
+    desc: List all available tasks
+    aliases: ["ls", "help", "h"]
+    cmds:
+      - cmd: echo -e '\033[0;33mAvailable tasks:\033[0m'
+        silent: true
+      - cmd: task --list
+        silent: true
+
+  env:check:
+    desc: Check environment configuration
+    cmds:
+      - cmd: scripts/env_check.cmd
+        platforms: [windows]
+      - cmd: scripts/env_check.sh
+        platforms: [linux, darwin]
+
+  py-v:
+    desc: Show Python version
+    cmds:
+      - cmd: "{{.PYTHON}} --version"
+
+  create:
+    desc: Create a virtual environment
+    cmds:
+      - cmd: "{{.PYTHON}} -m venv venv"
+
+  env:clone:
+    desc: Ensure .env file exists, copying from .env.template if missing
+    run: always
+    cmds:
+      - cmd: "[ -f .env ] || cp .env.template .env"
+        platforms: [linux, darwin, freebsd]
+      - cmd: cmd /c "if not exist .env copy .env.template .env"
+        platforms: [windows]
+
+  install:
+    desc: Install dependencies
+    cmds:
+      - cmd: "{{.PYTHON}} -m pip install --upgrade pip"
+      - cmd: "{{.PYTHON}} -m pip install -q -r requirements-dev.txt"
+      - cmd: "{{.PYTHON}} -m pip install -q -r requirements.txt"
+      - cmd: "{{.PYTHON}} -m pip install -q -r requirements-unix.txt"
+        platforms: [linux, darwin, freebsd]
+      - cmd: "{{.PYTHON}} -m pip install -q -r requirements-windows.txt"
+        platforms: [windows]
+
+  test:
+    desc: Run all tests
+    cmds:
+      - "{{.PYTHON}} -m pytest tests/ -v"
+
+  lint:
+    desc: Run linting and formatting
+    cmds:
+      - "{{.PYTHON}} -m black app/ tests/"
+      - "{{.PYTHON}} -m isort app/ tests/"
+      - "{{.PYTHON}} -m flake8 app/ tests/"
+
+  docs:
+    desc: Build the docs
+    run: once
+    cmds:
+      - cmd: "{{.PYTHON}} -m mkdocs build {{.CLI_ARGS}}"
+
+  docs:dev:
+    desc: Run documentation development server
+    run: once
+    cmds:
+      - cmd: "{{.PYTHON}} -m mkdocs serve {{.CLI_ARGS}}"
+
+  clean:node:
+    desc: Remove node_modules
+    run: always
+    cmds:
+      - cmd: cmd /c "if exist node_modules rmdir /s /q node_modules"
+        platforms: [windows]
+      - cmd: rm -rf node_modules
+        platforms: [linux, darwin, freebsd]
+
+  clean:py:
+    desc: Remove pycache directories (recursive)
+    run: always
+    cmds:
+      - cmd: |
+          cmd /c 'for /d /r . %d in ("__pycache__") do @if exist %d rd /s /q %d'
+          cmd /c 'for /d /r . %d in (".pytest_cache") do @if exist %d rd /s /q %d'
+        platforms: [windows]
+      - cmd: |
+          find . -type d -name "__pycache__" -exec rm -rf {} +
+          find . -type d -name ".pytest_cache" -exec rm -rf {} +
+        platforms: [linux, darwin, freebsd]
+
+  clean:logs:
+    desc: Remove log files
+    run: always
+    cmds:
+      - cmd: cmd /c "if exist app\\logs\\*.log del /q app\\logs\\*.log"
+        platforms: [windows]
+      - cmd: rm -f ./app/logs/*.log
+        platforms: [linux, darwin, freebsd]
+
+  clean:
+    desc: Clean the project of artifacts
+    run: always
+    cmds:
+      - task: clean:node
+      - task: clean:py
+      - task: clean:logs
+
+  check_pm:
+    desc: Check if package manager command is available
+    run: always
+    internal: true
+    cmds:
+      - cmd: command -v $NODE_PACKAGE_MANAGER >/dev/null 2>&1 || { echo 'package manager not found - please configure your .env file' ; exit 1; }
+        silent: true
+
+  npmi:
+    desc: Install npm dependencies
+    run: once
+    deps: [check_pm]
+    cmds:
+      - cmd: ${NODE_PACKAGE_MANAGER} install
+
+  css:
+    desc: Compile CSS
+    env:
+      # NODE_PACKAGE_RUNNER: '{{ if eq .NODE_PACKAGE_MANAGER "pnpm" }}pnpx{{ else }}npx{{ end }}'
+      NODE_PACKAGE_RUNNER: "npx" # PNPX is buggy: ERR_PNPM_DLX_NO_BIN  No binaries found in tailwindcss
+    run: once
+    deps: [npmi]
+    cmds:
+      - cmd: ${NODE_PACKAGE_RUNNER} tailwindcss -i ./tailwind.css -o ./app/static/css/library.min.css --minify
+
+  static:
+    desc: Build static assets
+    run: once
+    cmds:
+      - task: env:clone
+      - task: css
+      - task: docs
+
+  # Database tasks
+  db:init:
+    desc: Initialize database
+    cmds:
+      - '{{.PYTHON}} -c "from app.core.db import init_database; import asyncio; asyncio.run(init_database())"'
+
+  db:reset:
+    desc: "Reset database (WARNING: destroys data)"
+    prompt: "This will delete all data. Continue?"
+    cmds:
+      - cmd: |
+          rm -f app/data/db/qlogg.db
+          rm -f app/data/db/qlogg.db-journal
+          rm -f app/data/db/qlogg.db-wal
+        platforms: [linux, darwin, freebsd]
+      - cmd: |
+          Remove-Item -Path app\data\db\qlogg.db, app\data\db\qlogg.db-journal, app\data\db\qlogg.db-wal -Force
+        platforms: [windows]
+      - task: db:init
+
+  dev:
+    desc: Run development server with hot reload
+    cmds:
+      - cmd: "{{.PYTHON}} main.py"
+
+  setup:
+    desc: Setup the project environment
+    run: once
+    cmds:
+      - task: env:clone
+      - task: create
+      - task: install
+      - task: db:init
+      - task: static
+      - task: dev
