@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden;
+  background-color: cadetblue !important;
+}
+
+main {
+  margin: 0;
+  padding: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: auto;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.material-symbols {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
