@@ -4,8 +4,7 @@ centralized settings management for the application
 
 from logging import Logger
 
-from pydantic import BaseSettings
-from pydantic_settings import SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):

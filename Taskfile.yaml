@@ -6,7 +6,7 @@ set: [e]
 shopt: [expand_aliases, globstar]
 
 vars:
-  PYTHON: "./venv/Scripts/python.exe"
+  PYTHON: "python"
 
 tasks:
   default:
