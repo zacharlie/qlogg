@@ -1,0 +1,96 @@
+<!-- Component Macros for Easy Usage -->
+<!-- Usage: {% from 'components/macros.html' import render_metric_card, render_status_badge, etc. %} -->
+
+{% macro render_metric_card(value, label, icon=None, color='blue', trend=None) %}
+{% set metric_data = {
+'value': value,
+'label': label,
+'icon': icon,
+'color': color,
+'trend': trend
+} %}
+{% include 'components/metric_card.html' %}
+{% endmacro %}
+
+{% macro render_status_badge(status, text=None, icon=None) %}
+{% set badge_data = {
+'status': status,
+'text': text or status|title,
+'icon': icon
+} %}
+{% include 'components/status_badge.html' %}
+{% endmacro %}
+
+{% macro render_button(text, type='primary', size='md', icon=None, onclick=None, disabled=False, full_width=False,
+hx_post=None, hx_target=None) %}
+{% set button_data = {
+'text': text,
+'type': type,
+'size': size,
+'icon': icon,
+'onclick': onclick,
+'disabled': disabled,
+'full_width': full_width,
+'hx_post': hx_post,
+'hx_target': hx_target
+} %}
+{% include 'components/button.html' %}
+{% endmacro %}
+
+{% macro render_section_card(title, content, icon=None, icon_color='blue', subtitle=None, actions=None, class=None) %}
+{% set card_data = {
+'title': title,
+'content': content,
+'icon': icon,
+'icon_color': icon_color,
+'subtitle': subtitle,
+'actions': actions,
+'class': class
+} %}
+{% include 'components/section_card.html' %}
+{% endmacro %}
+
+{% macro render_alert(type='info', title=None, message=None, dismissible=False, actions=None, id=None) %}
+{% set alert_data = {
+'type': type,
+'title': title,
+'message': message,
+'dismissible': dismissible,
+'actions': actions,
+'id': id
+} %}
+{% include 'components/alert.html' %}
+{% endmacro %}
+
+{% macro render_page_header(title, subtitle=None, actions=None) %}
+{% set header_data = {
+'title': title,
+'subtitle': subtitle,
+'actions': actions
+} %}
+{% include 'components/page_header.html' %}
+{% endmacro %}
+
+{% macro render_loading_spinner(size='md', text=None, color='blue', class=None) %}
+{% set spinner_data = {
+'size': size,
+'text': text,
+'color': color,
+'class': class
+} %}
+{% include 'components/loading_spinner.html' %}
+{% endmacro %}
+
+{% macro render_data_table(headers=None, rows=None, title=None, subtitle=None, empty_title=None, empty_message=None,
+pagination=None) %}
+{% set table_data = {
+'headers': headers,
+'rows': rows,
+'title': title,
+'subtitle': subtitle,
+'empty_title': empty_title,
+'empty_message': empty_message,
+'pagination': pagination
+} %}
+{% include 'components/data_table.html' %}
+{% endmacro %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Documentation{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Qlogg Documentation</h1>
+
+        <div class="prose max-w-none">
+            <p class="text-lg text-gray-600 mb-6">
+                AI-powered multi-agent system for QGIS changelog management.
+            </p>
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Overview</h2>
+            <p class="mb-4">
+                Qlogg automates the process of creating, managing, and publishing changelog entries for QGIS releases
+                using AI agents.
+            </p>
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Features</h2>
+            <ul class="list-disc pl-6 mb-6">
+                <li>Automated changelog entry generation from GitHub data</li>
+                <li>AI-powered content categorization and enhancement</li>
+                <li>Multi-agent workflow orchestration</li>
+                <li>Release management and publishing</li>
+                <li>Quality control and review processes</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Getting Started</h2>
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <ol class="list-decimal pl-6">
+                    <li><a href="/login" class="text-blue-600 hover:underline">Sign in with GitHub</a></li>
+                    <li><a href="/dashboard" class="text-blue-600 hover:underline">Access the dashboard</a></li>
+                    <li><a href="/releases" class="text-blue-600 hover:underline">Manage releases</a></li>
+                    <li><a href="/entries" class="text-blue-600 hover:underline">Review changelog entries</a></li>
+                </ol>
+            </div>
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">API Reference</h2>
+            <p class="mb-4">
+                <a href="/docs/reference"
+                    class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                    View API Documentation
+                    <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!-- Reusable Metric Card Component -->
+<!-- Usage: {% include 'components/metric_card.html' with value="24" label="Total Items" icon="..." color="blue" trend="+3%" %} -->
+
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div class="flex items-center">
+        {% if icon %}
+        <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-{{ color or 'blue' }}-100 rounded-lg flex items-center justify-center">
+                <svg class="w-6 h-6 text-{{ color or 'blue' }}-600" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    {{ icon|safe }}
+                </svg>
+            </div>
+        </div>
+        {% endif %}
+        <div class="{% if icon %}ml-4{% endif %}">
+            <p class="text-sm font-medium text-gray-500">{{ label }}</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ value }}</p>
+            {% if trend %}
+            <p
+                class="text-sm {% if trend.startswith('+') %}text-green-600{% elif trend.startswith('-') %}text-red-600{% else %}text-gray-600{% endif %}">
+                {{ trend }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

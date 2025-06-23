@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+<script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-gray-900">Data Upload</h1>
+  <p class="text-gray-600 mt-2">Upload files for changelog processing and analysis</p>
+</div>
+
+<!-- Upload Card -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200">
+    <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+      <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+      </svg>
+      File Upload
+    </h3>
+    <p class="text-sm text-gray-600 mt-1">Drag and drop files or click to browse. Maximum file size: 2.5GB</p>
+  </div>
+
+  <div class="p-6">
+    <!-- Dropzone -->
+    <form action="/data/upload"
+      class="dropzone border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors"
+      id="dropzone-file-form">
+      <div class="space-y-4">
+        <div class="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+          <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="text-lg font-medium text-gray-900">Drop files here to upload</p>
+          <p class="text-sm text-gray-500 mt-1">or click to browse your computer</p>
+        </div>
+        <div class="text-xs text-gray-400">
+          Supported formats: JSON, CSV, XML, TXT, ZIP
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Upload Guidelines -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <!-- File Types -->
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+        <svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+          </path>
+        </svg>
+        Supported File Types
+      </h3>
+    </div>
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-blue-100 rounded flex items-center justify-center mr-3">
+            <span class="text-xs font-medium text-blue-600">JSON</span>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">JSON Files</p>
+            <p class="text-xs text-gray-500">Structured data exports from GitHub, GitLab, etc.</p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-green-100 rounded flex items-center justify-center mr-3">
+            <span class="text-xs font-medium text-green-600">CSV</span>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">CSV Files</p>
+            <p class="text-xs text-gray-500">Tabular data from spreadsheets or databases</p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-purple-100 rounded flex items-center justify-center mr-3">
+            <span class="text-xs font-medium text-purple-600">XML</span>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">XML Files</p>
+            <p class="text-xs text-gray-500">Structured markup data</p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 bg-orange-100 rounded flex items-center justify-center mr-3">
+            <span class="text-xs font-medium text-orange-600">ZIP</span>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">ZIP Archives</p>
+            <p class="text-xs text-gray-500">Compressed files containing multiple documents</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Tips -->
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+        <svg class="w-5 h-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Upload Guidelines
+      </h3>
+    </div>
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="flex items-start">
+          <div class="flex-shrink-0 w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mt-0.5 mr-3">
+            <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">File Size Limit</p>
+            <p class="text-xs text-gray-500">Maximum file size is 2.5GB per upload</p>
+          </div>
+        </div>
+        <div class="flex items-start">
+          <div class="flex-shrink-0 w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mt-0.5 mr-3">
+            <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">Multiple Files</p>
+            <p class="text-xs text-gray-500">You can upload multiple files at once</p>
+          </div>
+        </div>
+        <div class="flex items-start">
+          <div class="flex-shrink-0 w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mt-0.5 mr-3">
+            <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">Processing Time</p>
+            <p class="text-xs text-gray-500">Large files may take several minutes to process</p>
+          </div>
+        </div>
+        <div class="flex items-start">
+          <div class="flex-shrink-0 w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mt-0.5 mr-3">
+            <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900">Data Security</p>
+            <p class="text-xs text-gray-500">All uploads are processed securely and automatically deleted after
+              processing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Configure Dropzone with custom styling
+  Dropzone.options.dropzoneFileForm = {
+    paramName: "file_uploads",
+    maxFilesize: 2500, // MB
+    addRemoveLinks: true,
+    dictDefaultMessage: "",
+    previewTemplate: `
+            <div class="dz-preview dz-file-preview">
+                <div class="dz-details">
+                    <div class="dz-filename"><span data-dz-name></span></div>
+                    <div class="dz-size" data-dz-size></div>
+                </div>
+                <div class="dz-progress">
+                    <span class="dz-upload" data-dz-uploadprogress></span>
+                </div>
+                <div class="dz-success-mark"><span>✓</span></div>
+                <div class="dz-error-mark"><span>✗</span></div>
+                <div class="dz-error-message"><span data-dz-errormessage></span></div>
+            </div>
+        `,
+    init: function () {
+      this.on("success", function (file, response) {
+        console.log("Upload successful:", response);
+      });
+      this.on("error", function (file, response) {
+        console.log("Upload error:", response);
+      });
+    }
+  };
+</script>
+
+<style>
+  .dropzone {
+    border: 2px dashed #d1d5db !important;
+    border-radius: 0.5rem !important;
+    background: white !important;
+    min-height: 200px !important;
+  }
+
+  .dropzone.dz-drag-hover {
+    border-color: #3b82f6 !important;
+    background-color: #eff6ff !important;
+  }
+
+  .dropzone .dz-message {
+    margin: 0 !important;
+  }
+
+  .dz-preview {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+
+  .dz-preview.dz-success {
+    border-color: #10b981;
+    background: #ecfdf5;
+  }
+
+  .dz-preview.dz-error {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+</style>
+{% endblock %}

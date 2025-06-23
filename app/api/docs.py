@@ -2,17 +2,27 @@
 Documentation API endpoints
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, Request
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
-from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, RedirectResponse
+
+from app.core.auth import require_auth
 
 router = APIRouter(tags=["docs"])
 
 
+@router.get("/", response_class=RedirectResponse)
+async def root():
+    """Redirect root to docs"""
+    return RedirectResponse(url="/docs", status_code=302)
+
+
 @router.get("/openapi", include_in_schema=False)
-def custom_swagger():
+def custom_swagger(request: Request, user=Depends(require_auth)):
     """Custom Swagger UI endpoint"""
+    if isinstance(user, RedirectResponse):
+        return user
+
     return get_swagger_ui_html(
         openapi_url="/openapi.json",
         title="Qlogg API - Swagger",
@@ -21,8 +31,11 @@ def custom_swagger():
 
 
 @router.get("/redoc", include_in_schema=False)
-def custom_redoc():
+def custom_redoc(request: Request, user=Depends(require_auth)):
     """Custom ReDoc endpoint"""
+    if isinstance(user, RedirectResponse):
+        return user
+
     return get_redoc_html(
         openapi_url="/openapi.json",
         title="Qlogg API - ReDoc",
@@ -31,8 +44,11 @@ def custom_redoc():
 
 
 @router.get("/rapidoc", response_class=HTMLResponse, include_in_schema=False)
-async def rapidoc():
+async def rapidoc(request: Request, user=Depends(require_auth)):
     """RapiDoc API documentation"""
+    if isinstance(user, RedirectResponse):
+        return user
+
     return f"""
         <!doctype html>
         <html>
@@ -55,3 +71,17 @@ async def rapidoc():
             </body>
         </html>
     """
+
+
+# # Public OpenAPI schema (required for docs to work)
+# @router.get("/openapi.json", include_in_schema=False)
+# async def get_openapi_schema(request: Request):
+#     """Public OpenAPI schema for documentation"""
+#     from fastapi.openapi.utils import get_openapi
+
+#     return get_openapi(
+#         title=request.app.title,
+#         version=request.app.version,
+#         description=request.app.description,
+#         routes=request.app.routes,
+#     )

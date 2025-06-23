@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">User Profile</h1>
+        <p class="text-gray-600">Manage your account settings</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Profile Info -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Profile Information</h2>
+
+                <div class="flex items-center mb-6">
+                    {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="Profile" class="w-16 h-16 rounded-full mr-4">
+                    {% else %}
+                    <div class="w-16 h-16 bg-gray-300 rounded-full mr-4 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                        </svg>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900">{{ user.username }}</h3>
+                        <p class="text-gray-600">{{ user.email or 'No email provided' }}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">GitHub ID</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ user.github_id }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Account Status</label>
+                        <span
+                            class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ 'bg-green-100 text-green-800' if user.is_active else 'bg-red-100 text-red-800' }}">
+                            {{ 'Active' if user.is_active else 'Inactive' }}
+                        </span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Role</label>
+                        <span
+                            class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ 'bg-purple-100 text-purple-800' if user.is_admin else 'bg-gray-100 text-gray-800' }}">
+                            {{ 'Administrator' if user.is_admin else 'User' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Account Actions</h2>
+                <div class="space-y-3">
+                    <button class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        Update Profile
+                    </button>
+                    <button class="w-full bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700">
+                        Change Settings
+                    </button>
+                    <form method="post" action="/auth/logout" class="w-full">
+                        <button type="submit"
+                            class="w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">
+                            Sign Out
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

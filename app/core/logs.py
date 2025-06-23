@@ -6,7 +6,7 @@ from pathlib import Path
 from app.utils.time import now
 
 
-def get_local_logger(
+def get_logger(
     name: str = __name__,
     log_level: int = logging.DEBUG,
     log_dir: str | Path | None = None,

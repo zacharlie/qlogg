@@ -1,0 +1,43 @@
+<!-- Reusable Button Component -->
+<!-- Usage: {% include 'components/button.html' with text="Click Me" type="primary" size="md" icon="..." %} -->
+
+{% set button_types = {
+'primary': 'border-transparent text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
+'secondary': 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50 focus:ring-blue-500',
+'danger': 'border-transparent text-white bg-red-600 hover:bg-red-700 focus:ring-red-500',
+'success': 'border-transparent text-white bg-green-600 hover:bg-green-700 focus:ring-green-500',
+'warning': 'border-transparent text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500',
+'info': 'border-transparent text-white bg-purple-600 hover:bg-purple-700 focus:ring-purple-500'
+} %}
+
+{% set button_sizes = {
+'xs': 'px-2 py-1 text-xs',
+'sm': 'px-3 py-2 text-sm',
+'md': 'px-4 py-2 text-sm',
+'lg': 'px-6 py-3 text-base',
+'xl': 'px-8 py-4 text-lg'
+} %}
+
+<button {% if id %}id="{{ id }}" {% endif %} {% if onclick %}onclick="{{ onclick }}" {% endif %} {% if disabled
+    %}disabled{% endif %} {% if hx_post %}hx-post="{{ hx_post }}" {% endif %} {% if hx_target
+    %}hx-target="{{ hx_target }}" {% endif %}
+    class="inline-flex items-center {% if full_width %}w-full justify-center{% endif %} {{ button_sizes[size or 'md'] }} border font-medium rounded-md {{ button_types[type or 'primary'] }} focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors{% if disabled %} opacity-50 cursor-not-allowed{% endif %}{% if class %} {{ class }}{% endif %}">
+
+    {% if icon %}
+    <svg class="w-4 h-4 {% if text %}mr-2{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        {{ icon|safe }}
+    </svg>
+    {% endif %}
+
+    {% if text %}{{ text }}{% endif %}
+
+    {% if loading %}
+    <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+        </path>
+    </svg>
+    {% endif %}
+</button>

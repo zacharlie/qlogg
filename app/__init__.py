@@ -4,8 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
 
+from app.core.db import DatabaseManager
 from app.core.router import register_app_routes
+from app.core.settings import settings
 
 
 @asynccontextmanager
@@ -56,12 +59,18 @@ app.add_middleware(
     allow_headers=settings.CORS_HEADERS,
 )
 
-# mount static files
+# add session middleware for OAuth
+app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
+
+# mount static files (public access)
 app.mount("/static", StaticFiles(directory=str(settings.STATIC_DIR)), name="static")
 
-# mount documentation - serve MkDocs build output at /docs
-docs_dir = settings.BASE_DIR / "app" / "docs"
-if docs_dir.exists():
-    app.mount("/docs", StaticFiles(directory=str(docs_dir), html=True), name="docs")
+# mount static files at /docs
+app.mount(
+    "/docs",
+    StaticFiles(directory=settings.DOCS_DIR, html=True),
+    name="docs",
+)
+
 
 register_app_routes(app)

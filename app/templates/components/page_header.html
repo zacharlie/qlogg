@@ -1,0 +1,28 @@
+<!-- Reusable Page Header Component -->
+<!-- Usage: {% include 'components/page_header.html' with title="Page Title" subtitle="Page description" actions=[...] %} -->
+
+<div class="mb-8">
+    <div class="{% if actions %}flex items-center justify-between{% endif %}">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">{{ title }}</h1>
+            {% if subtitle %}
+            <p class="text-gray-600 mt-2">{{ subtitle }}</p>
+            {% endif %}
+        </div>
+        {% if actions %}
+        <div class="flex space-x-3">
+            {% for action in actions %}
+            <button
+                class="inline-flex items-center px-4 py-2 border {% if action.type == 'primary' %}border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700{% elif action.type == 'secondary' %}border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50{% else %}border-transparent text-sm font-medium rounded-md text-white bg-{{ action.color or 'blue' }}-600 hover:bg-{{ action.color or 'blue' }}-700{% endif %} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                {% if action.icon %}
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {{ action.icon|safe }}
+                </svg>
+                {% endif %}
+                {{ action.text }}
+            </button>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
